@@ -1,1 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BasicsAAS - COA / Testing</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      max-width: 900px; 
+      margin: 20px auto; 
+      padding: 0 15px; 
+      line-height: 1.6; 
+      color: #333; 
+      background-color: #000124; 
+    }
+    h1 { color: #8FB2C9; margin-bottom: 15px; }
+    
+    /* Banner */
+    .banner {
+      width: 100%;
+      max-height: 451px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: block;
+    }
 
+    /* Navigation Menu */
+    .nav-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      background: #45BBF6;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .nav-btn:hover {
+      background: #00129A;
+    }
+    .nav-btn.active {
+      background: #00129A;
+      border: 1px solid #8FB2C9;
+    }
+
+    /* Main Panel */
+    .coa-panel {
+      border: 1px solid #444;
+      padding: 20px;
+      border-radius: 8px;
+      background: #BDBDBD;
+    }
+
+    /* Buttons */
+    button, .coa-link-btn { 
+      background: #45BBF6; 
+      color: white; 
+      border: none; 
+      padding: 8px 14px; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: bold;
+    }
+    button:hover, .coa-link-btn:hover { 
+      background: #00129A; 
+    }
+
+    /* Search Bar */
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #888;
+      border-radius: 5px;
+      font-size: 14px;
+      background: #E8E8E8;
+    }
+    .clear-btn {
+      background: #6e7781;
+    }
+    .clear-btn:hover {
+      background: #57606a;
+    }
+
+    /* Two-Column Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #E8E8E8;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th {
+      background: #6B6B6B;
+      color: white;
+      text-align: left;
+      padding: 12px 15px;
+      font-size: 15px;
+    }
+    td {
+      padding: 14px 15px;
+      border-bottom: 1px solid #ccc;
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Column 1: Clickable Pictures */
+    .col-pic {
+      width: 110px;
+      text-align: center;
+    }
+    .coa-thumb {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #888;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .coa-thumb:hover {
+      transform: scale(1.05);
+      border-color: #45BBF6;
+    }
+
+    /* Column 2: Name, Batch & Button */
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .product-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111;
+    }
+    .batch-text {
+      font-size: 14px;
+      color: #444;
+      margin-top: 2px;
+    }
+
+    /* Image Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 1, 36, 0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 8px;
+      border: 2px solid #8FB2C9;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #8FB2C9;
+      font-size: 36px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      color: #45BBF6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #444;
+      color: #8FB2C9;
+      font-size: 14px;
+    }
+    footer a {
+      color: #8FB2C9;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer a:hover {
+      color: #45BBF6;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="banner.png" alt="Store Banner" class="banner">
+
+  <!-- Navigation Links -->
+  <div class="nav-bar">
+    <a href="index.html" class="nav-btn">Storefront</a>
+    <a href="testing.html" class="nav-btn active">COA / Testing</a>
+  </div>
+
+  <h1>COA / Lab Testing</h1>
+
+  <div class="coa-panel">
+    <!-- Search Input -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search by product name or batch number..." onkeyup="filterCOA()">
+      <button class="clear-btn" onclick="clearSearch()">Clear</button>
+    </div>
+
+    <!-- Two-Column Table -->
+    <table>
+      <thead>
+        <tr>
+          <th class="col-pic">Picture</th>
+          <th>Product Details & Lab Report</th>
+        </tr>
+      </thead>
+      <tbody id="coa-table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Full-Size Image Lightbox -->
+  <div id="image-modal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modal-img" alt="Enlarged COA Preview">
+  </div>
+
+  <footer>
+    Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a>
+  </footer>
+
+  <script>
+    // Edit this list with your actual product pictures, batch numbers, and COA URLs
+    const coaReports = [
+      { 
+        name: "Testosterone E (250mg/ml)", 
+        batch: "Batch #TE-2501", 
+        image: "BasicsIconThumbnail.png", 
+        url: "https://example.com" 
+      },
+      { 
+        name: "Testosterone C (250mg/ml)", 
+        batch: "Batch #TC-2504", 
+        image: "BasicsIconThumbnail.png", 
+        url: "https://example.com" 
+      },
+      { 
+        name: "Sustanon 250 (250mg/ml)", 
+        batch: "Batch #SUS-2502", 
+        image: "BasicsIconThumbnail.png", 
+        url: "https://example.com" 
+      },
+      { 
+        name: "Nandrolone Decanoate (200mg/ml)", 
+        batch: "Batch #DEC-2001", 
+        image: "BasicsIconThumbnail.png", 
+        url: "https://example.com" 
+      },
+      { 
+        name: "Trenbolone E (150mg/ml)", 
+        batch: "Batch #TRE-1503", 
+        image: "BasicsIconThumbnail.png", 
+        url: "https://example.com" 
+      }
+    ];
+
+    function renderTable(data) {
+      const tbody = document.getElementById("coa-table-body");
+      tbody.innerHTML = "";
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No matching COA reports found.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="col-pic">
+            <img src="${item.image}" alt="${item.name}" class="coa-thumb" onclick="openModal('${item.image}')" title="Click to enlarge">
+          </td>
+          <td>
+            <div class="details-row">
+              <div>
+                <div class="product-title">${item.name}</div>
+                <div class="batch-text">${item.batch}</div>
+              </div>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="coa-link-btn">View COA</a>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterCOA() {
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      const filtered = coaReports.filter(item => 
+        item.name.toLowerCase().includes(query) || 
+        item.batch.toLowerCase().includes(query)
+      );
+      renderTable(filtered);
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      renderTable(coaReports);
+    }
+
+    // Lightbox Functions
+    function openModal(imageSrc) {
+      const modal = document.getElementById("image-modal");
+      const modalImg = document.getElementById("modal-img");
+      modal.style.display = "flex";
+      modalImg.src = imageSrc;
+    }
+
+    function closeModal() {
+      document.getElementById("image-modal").style.display = "none";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTable(coaReports);
+    });
+  </script>
+
+</body>
+</html>
