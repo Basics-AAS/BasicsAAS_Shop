@@ -14,14 +14,14 @@
       color: #333; 
       background-color: #000124; 
     }
-    h1 { color: #8FB2C9; } /* White title text for contrast */
+    h1 { color: #8FB2C9; }
     .container { display: flex; flex-wrap: wrap; gap: 20px; }
     .products, .cart { flex: 1; min-width: 320px; border: 1px solid #444; padding: 20px; border-radius: 8px; background: #BDBDBD; }
     .cart { background: #E8E8E8; }
     .summary-row:first-of-type { border-top: 2px solid #888; padding-top: 10px; margin-top: 10px; }
     .total-row { border-top: 1px solid #888; padding-top: 10px; margin-top: 10px; }
     .totals { border-top: 2px solid #6B6B6B; border-bottom: 2px solid #6B6B6B; padding: 10px 0; margin: 10px 0; } 
-    .product-item, .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
     
     /* Banner */
     .banner {
@@ -99,7 +99,6 @@
       background: #888888;
     }
 
-    
     /* Cart Quantity & Remove Controls */
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn { background: #6e7781; padding: 3px 8px; font-weight: bold; }
@@ -136,8 +135,6 @@
       color: #45BBF6;
       text-decoration: underline;
     }
-
-    
   </style>
 </head>
 <body>
@@ -175,7 +172,7 @@
         <span>$<span id="cart-total">0.00</span></span>
       </div>
 
-       <div class="form-section">
+      <div class="form-section">
         <h3>Customer & Payment Details</h3>
 
         <div class="form-group">
@@ -229,11 +226,11 @@
     </div>
   </div>
 
-    <footer>
+  <footer>
     Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a>
   </footer>
 
-    <script>
+  <script>
     const products = [
       { id: 1, image: "BasicsIconThumbnail.png", name: "Testosterone E", price: 30.00, desc: "250mg/ml", outOfStock: false },
       { id: 4, image: "BasicsIconThumbnail.png", name: "Testosterone E", price: 33.00, desc: "275mg/ml", outOfStock: false },
@@ -254,12 +251,15 @@
     const FLAT_SHIPPING = 20.00;
     let cart = [];
     let currentOrderId = "";
-    
-    document.addEventListener("DOMContentLoaded", () => {
+
+    function renderProducts() {
       const productListEl = document.getElementById("product-list");
+      if (!productListEl) return;
+      productListEl.innerHTML = "";
+      
       products.forEach(product => {
-const div = document.createElement("div");
-div.className = "product-item";
+        const div = document.createElement("div");
+    div.className = "product-item";
 div.innerHTML = `
 
 
@@ -275,7 +275,9 @@ ${product.outOfStock ? "Out of Stock" : "Add to Cart"}
 `;
 productListEl.appendChild(div);
 });
-});
+}
+// Render immediately
+renderProducts();
 function addToCart(productId) {
 const product = products.find(p => p.id === productId);
 if (!product || product.outOfStock) return;
