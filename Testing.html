@@ -70,6 +70,7 @@
       text-decoration: none;
       display: inline-block;
       font-weight: bold;
+      flex-shrink: 0;
     }
     button:hover, .coa-link-btn:hover { 
       background: #00129A; 
@@ -113,7 +114,7 @@
     }
     td {
       padding: 14px 15px;
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid #bbb;
       vertical-align: middle;
     }
     tr:last-child td {
@@ -124,6 +125,8 @@
     .col-pic {
       width: 110px;
       text-align: center;
+      vertical-align: top;
+      padding-top: 18px;
     }
     .coa-thumb {
       width: 80px;
@@ -139,13 +142,26 @@
       border-color: #45BBF6;
     }
 
-    /* Column 2: Name, Batch & Button */
+    /* Column 2: Multiple Name, Batch & Button Rows */
+    .batch-list {
+      display: flex;
+      flex-direction: column;
+    }
     .details-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #d2d2d2;
+    }
+    .details-row:first-child {
+      padding-top: 0;
+    }
+    .details-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
     .product-title {
       font-size: 16px;
@@ -221,7 +237,7 @@
   <!-- Navigation Links -->
   <div class="nav-bar">
     <a href="index.html" class="nav-btn">Storefront</a>
-    <a href="testing.html" class="nav-btn active">COA / Testing</a>
+    <a href="Testing.html" class="nav-btn active">COA/Testing</a>
   </div>
 
   <h1>COA / Lab Testing</h1>
@@ -256,103 +272,166 @@
   </footer>
 
   <script>
-    // Edit this list with your actual product pictures, batch numbers, and COA URLs
+    // Each entry has ONE picture and ONE OR MORE batches inside the "batches" list
     const coaReports = [
-      { 
-        name: "Testosterone E (250mg/ml)", 
-        batch: "Batch #TE-2501", 
-        image: "BasicsIconThumbnail.png", 
-        url: "https://example.com" 
+      {
+        image: "BasicsIconThumbnail.png",
+        alt: "Testosterone E",
+        batches: [
+          { name: "Testosterone E (250mg/ml)", batch: "Batch #2026E001", url: "https://verify.janoshik.com/tests/228755-Sample_2_Test_E_250_N4L4CSWNB64Y" },
+          { name: "Testosterone E (275mg/ml)", batch: "Batch #26TE001", url: "https://verify.janoshik.com/tests/253559-Sample_1_67UJJFEPIAXW" }
+        ]
       },
-      { 
-        name: "Testosterone C (250mg/ml)", 
-        batch: "Batch #TC-2504", 
-        image: "BasicsIconThumbnail.png", 
-        url: "https://example.com" 
+      {
+        image: "BasicsIconThumbnail.png",
+        alt: "Testosterone C",
+        batches: [
+          { name: "Testosterone C RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/215621-Sample_1_FGT62ZTJXZUWm" }
+          { name: "Testosterone C (250mg/ml)", batch: "Batch #2026C001", url: "https://verify.janoshik.com/tests/256093-Sample_2_TC250_DQ7DWCZ1KRJW" }
+        ]
       },
-      { 
-        name: "Sustanon 250 (250mg/ml)", 
-        batch: "Batch #SUS-2502", 
-        image: "BasicsIconThumbnail.png", 
-        url: "https://example.com" 
+      {
+        image: "BasicsIconThumbnail.png",
+        alt: "Sustanon 250",
+        batches: [
+          { name: "Sustanon 250 RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/205168-Sample_1_YBTN299AFTEG" }
+          { name: "Sustanon 250 (300mg/ml)", btch: "Batch #2026001", url: "https://verify.janoshik.com/tests/210024-Sample_1_9BPTE7EZ18VP" }
+          { name: "Sustanon 250 (250mg/ml)", btch: "Batch #2026002", url: "https://verify.janoshik.com/tests/210025-Sample_2_DH5M3VRM5D5C" }
+        ]
       },
-      { 
-        name: "Nandrolone Decanoate (200mg/ml)", 
-        batch: "Batch #DEC-2001", 
-        image: "BasicsIconThumbnail.png", 
-        url: "https://example.com" 
+      {
+        image: "BasicsIconThumbnail.png",
+        alt: "Nandrolone Decanoate",
+        batches: [
+          { name: "Nandrolone Decanoate (200mg/ml)", batch: "Batch #2026001", url: "https://verify.janoshik.com/tests/211326_HK4WWN1N2PXB" }
+        ]
       },
-      { 
-        name: "Trenbolone E (150mg/ml)", 
-        batch: "Batch #TRE-1503", 
-        image: "BasicsIconThumbnail.png", 
-        url: "https://example.com" 
+      {
+        image: "BasicsIconThumbnail.png",
+        alt: "Trenbolone E"A
+        batches: [
+          { name: "Trenbolone A (100mg/ml)", batch: "Batch #26TA100", url: "https://verify.janoshik.com/tests/256092-Sample_1_TA100_U4PQG8HFKHFG" }
+        ]
       }
     ];
 
     function renderTable(data) {
       const tbody = document.getElementById("coa-table-body");
+      if (!tbody) return;
       tbody.innerHTML = "";
 
       if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No matching COA reports found.</td></tr>`;
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+        emptyCell.colSpan = 2;
+        emptyCell.style.textAlign = "center";
+        emptyCell.style.padding = "20px";
+        emptyCell.textContent = "No matching COA reports found.";
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
         return;
       }
 
-      data.forEach(item => {
+      data.forEach(function(group) {
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="col-pic">
-            <img src="${item.image}" alt="${item.name}" class="coa-thumb" onclick="openModal('${item.image}')" title="Click to enlarge">
-          </td>
-          <td>
-            <div class="details-row">
-              <div>
-                <div class="product-title">${item.name}</div>
-                <div class="batch-text">${item.batch}</div>
-              </div>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="coa-link-btn">View COA</a>
-            </div>
-          </td>
-        `;
+
+        // Column 1: Picture
+        const picTd = document.createElement("td");
+        picTd.className = "col-pic";
+
+        const img = document.createElement("img");
+        img.src = group.image;
+        img.alt = group.alt || "Product Image";
+        img.className = "coa-thumb";
+        img.title = "Click to enlarge";
+        img.onclick = function() {
+          openModal(group.image);
+        };
+
+        picTd.appendChild(img);
+
+        // Column 2: Stack of Name, Batch & Button rows
+        const detailsTd = document.createElement("td");
+        const listDiv = document.createElement("div");
+        listDiv.className = "batch-list";
+
+        group.batches.forEach(function(item) {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "details-row";
+
+          const textDiv = document.createElement("div");
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "product-title";
+          titleDiv.textContent = item.name;
+
+          const batchDiv = document.createElement("div");
+          batchDiv.className = "batch-text";
+          batchDiv.textContent = item.batch;
+
+          textDiv.appendChild(titleDiv);
+          textDiv.appendChild(batchDiv);
+
+          const linkBtn = document.createElement("a");
+          linkBtn.href = item.url;
+          linkBtn.target = "_blank";
+          linkBtn.rel = "noopener noreferrer";
+          linkBtn.className = "coa-link-btn";
+          linkBtn.textContent = "View COA";
+
+          rowDiv.appendChild(textDiv);
+          rowDiv.appendChild(linkBtn);
+          listDiv.appendChild(rowDiv);
+        });
+
+        detailsTd.appendChild(listDiv);
+        tr.appendChild(picTd);
+        tr.appendChild(detailsTd);
         tbody.appendChild(tr);
       });
     }
 
     function filterCOA() {
       const query = document.getElementById("search-input").value.toLowerCase().trim();
-      const filtered = coaReports.filter(item => 
-        item.name.toLowerCase().includes(query) || 
-        item.batch.toLowerCase().includes(query)
-      );
+      if (!query) {
+        renderTable(coaReports);
+      return;
+      }
+      const filtered = [];
+      coaReports.forEach(function(group) {
+      const matchingBatches = group.batches.filter(function(item) {
+      return item.name.toLowerCase().includes(query) ||
+      item.batch.toLowerCase().includes(query);
+      });
+      if (matchingBatches.length > 0) {
+      filtered.push({
+      image: group.image,
+      alt: group.alt,
+      batches: matchingBatches
+      });
+      }
+      });
       renderTable(filtered);
-    }
-
-    function clearSearch() {
+      }
+      function clearSearch() {
       document.getElementById("search-input").value = "";
       renderTable(coaReports);
-    }
-
-    // Lightbox Functions
-    function openModal(imageSrc) {
+      }
+      // Lightbox Functions
+      function openModal(imageSrc) {
       const modal = document.getElementById("image-modal");
       const modalImg = document.getElementById("modal-img");
       modal.style.display = "flex";
       modalImg.src = imageSrc;
-    }
-
-    function closeModal() {
+      }
+      function closeModal() {
       document.getElementById("image-modal").style.display = "none";
-    }
-
-    document.addEventListener("keydown", (e) => {
+      }
+      document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") closeModal();
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
+      });
+      // Render immediately
       renderTable(coaReports);
-    });
-  </script>
+ </script>
 
 </body>
 </html>
