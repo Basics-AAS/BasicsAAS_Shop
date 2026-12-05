@@ -256,41 +256,46 @@
       const productListEl = document.getElementById("product-list");
       if (!productListEl) return;
       productListEl.innerHTML = "";
-      
-      products.forEach(product => {
+
+      products.forEach(function(product) {
         const div = document.createElement("div");
-    div.className = "product-item";
-div.innerHTML = `
-
-
-
-${product.name} - $${product.price.toFixed(2)}
-${product.desc}
-<button
-onclick="addToCart(${product.id})"
-style="flex-shrink: 0;"
-${product.outOfStock ? "disabled" : ""}>
-${product.outOfStock ? "Out of Stock" : "Add to Cart"}
-
-`;
+div.className = "product-item";
+const btnDisabled = product.outOfStock ? " disabled" : "";
+const btnText = product.outOfStock ? "Out of Stock" : "Add to Cart";
+div.innerHTML =
+'' +
+'' +
+'' +
+'' + product.name + ' - $' + product.price.toFixed(2) +
+'' + product.desc + '' +
+'' +
+'' +
+'<button onclick="addToCart(' + product.id + ')" style="flex-shrink: 0;"' + btnDisabled + '>' +
+btnText +
+'';
 productListEl.appendChild(div);
 });
 }
-// Render immediately
 renderProducts();
 function addToCart(productId) {
-const product = products.find(p => p.id === productId);
+const product = products.find(function(p) { return p.id === productId; });
 if (!product || product.outOfStock) return;
-const existing = cart.find(item => item.id === productId);
+const existing = cart.find(function(item) { return item.id === productId; });
 if (existing) {
 existing.qty += 1;
 } else {
-cart.push({ ...product, qty: 1 });
+cart.push({
+id: product.id,
+name: product.name,
+price: product.price,
+desc: product.desc,
+qty: 1
+});
 }
 updateCartUI();
 }
 function changeQty(productId, delta) {
-const item = cart.find(i => i.id === productId);
+const item = cart.find(function(i) { return i.id === productId; });
 if (!item) return;
 item.qty += delta;
 if (item.qty <= 0) {
@@ -300,7 +305,7 @@ updateCartUI();
 }
 }
 function removeFromCart(productId) {
-cart = cart.filter(item => item.id !== productId);
+cart = cart.filter(function(item) { return item.id !== productId; });
 updateCartUI();
 }
 function updateCartUI() {
@@ -317,12 +322,23 @@ return;
 }
 cartItemsEl.innerHTML = "";
 let subtotal = 0;
-cart.forEach(item => {
+cart.forEach(function(item) {
 const itemTotal = item.price * item.qty;
 subtotal += itemTotal;
 const div = document.createElement("div");
 div.className = "cart-item";
-div.innerHTML = <div> <strong>${item.name} (${item.desc})</strong><br> <small>$${item.price.toFixed(2)} each = $${itemTotal.toFixed(2)}</small> </div> <div class="qty-controls"> <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button> <span>${item.qty}</span> <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button> <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button> </div>;
+div.innerHTML =
+'' +
+'' + item.name + ' (' + item.desc + ')
+' +
+'$' + item.price.toFixed(2) + ' each = $' + itemTotal.toFixed(2) + '' +
+'' +
+'' +
+'-' +
+'' + item.qty + '' +
+'+' +
+'Remove' +
+'';
 cartItemsEl.appendChild(div);
 });
 const grandTotal = subtotal + FLAT_SHIPPING;
@@ -357,7 +373,7 @@ summary += "Order ID: " + currentOrderId + "\n";
 summary += "====================================\n";
 summary += "ITEMS ORDERED:\n";
 let subtotal = 0;
-cart.forEach(item => {
+cart.forEach(function(item) {
 const itemTotal = item.price * item.qty;
 subtotal += itemTotal;
 summary += "- " + item.qty + "x " + item.name + " (" + item.desc + ") @ $" + Number(item.price).toFixed(2) + " = $" + itemTotal.toFixed(2) + "\n";
@@ -392,7 +408,5 @@ const body = encodeURIComponent(orderBody);
 window.location.href = "mailto:" + storeEmail + "?subject=" + subject + "&body=" + body;
 }
 </script>
-
-
 </body>
 </html>
