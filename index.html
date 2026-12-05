@@ -32,6 +32,31 @@
       margin-bottom: 20px;
       display: block;
     }
+
+    /* Navigation Menu */
+    .nav-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      background: #45BBF6;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .nav-btn:hover {
+      background: #00129A;
+    }
+    .nav-btn.active {
+      background: #00129A;
+      border: 1px solid #8FB2C9;
+    }
+
     /* Dark Blue Buttons */
     button { background: #45BBF6; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 14px; }
     button:hover { background: #00129A; }
@@ -118,6 +143,12 @@
 <body>
 
   <img src="banner.png" alt="Store Banner" class="banner">
+
+  <!-- Navigation Links -->
+  <div class="nav-bar">
+    <a href="index.html" class="nav-btn active">Storefront</a>
+    <a href="Testing.html" class="nav-btn">COA/Testing</a>
+  </div>
   
   <h1>Products</h1>
   
@@ -227,173 +258,138 @@
     document.addEventListener("DOMContentLoaded", () => {
       const productListEl = document.getElementById("product-list");
       products.forEach(product => {
-        const div = document.createElement("div");
-        div.className = "product-item";
-        div.innerHTML = `
-          <div class="product-info">
-            <img src="${product.image}" alt="${product.name}" class="product-img">
-            <div>
-              <strong>${product.name}</strong> - $${product.price.toFixed(2)}
-              <p class="product-desc">${product.desc}</p>
-            </div>
-          </div>
-          <button 
-            onclick="addToCart(${product.id})" 
-            style="flex-shrink: 0;" 
-            ${product.outOfStock ? "disabled" : ""}>
-            ${product.outOfStock ? "Out of Stock" : "Add to Cart"}
-          </button>
-        `;
-        productListEl.appendChild(div);
-      });
-    });
+const div = document.createElement("div");
+div.className = "product-item";
+div.innerHTML = `
 
-    function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product || product.outOfStock) return;
 
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...product, qty: 1 });
-      }
-      updateCartUI();
-    }
 
-    function changeQty(productId, delta) {
-      const item = cart.find(i => i.id === productId);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        removeFromCart(productId);
-      } else {
-        updateCartUI();
-      }
-    }
+${product.name} - $${product.price.toFixed(2)}
+${product.desc}
+<button
+onclick="addToCart(${product.id})"
+style="flex-shrink: 0;"
+${product.outOfStock ? "disabled" : ""}>
+${product.outOfStock ? "Out of Stock" : "Add to Cart"}
 
-    function removeFromCart(productId) {
-      cart = cart.filter(item => item.id !== productId);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const cartItemsEl = document.getElementById("cart-items");
-      const subtotalEl = document.getElementById("cart-subtotal");
-      const shippingEl = document.getElementById("cart-shipping");
-      const totalEl = document.getElementById("cart-total");
-
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = "<p>Your cart is empty.</p>";
-        subtotalEl.textContent = "0.00";
-        shippingEl.textContent = "0.00";
-        totalEl.textContent = "0.00";
-        return;
-      }
-
-      cartItemsEl.innerHTML = "";
-      let subtotal = 0;
-
-      cart.forEach(item => {
-        const itemTotal = item.price * item.qty;
-        subtotal += itemTotal;
-        const div = document.createElement("div");
-        div.className = "cart-item";
-        div.innerHTML = `
-          <div>
-            <strong>${item.name} (${item.desc})</strong><br>
-            <small>$${item.price.toFixed(2)} each = $${itemTotal.toFixed(2)}</small>
-          </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
-          </div>
-        `;
-        cartItemsEl.appendChild(div);
-      });
-
-      const grandTotal = subtotal + FLAT_SHIPPING;
-      subtotalEl.textContent = subtotal.toFixed(2);
-      shippingEl.textContent = FLAT_SHIPPING.toFixed(2);
-      totalEl.textContent = grandTotal.toFixed(2);
-    }
-
-    function generateOrder() {
-      if (cart.length === 0) {
-        alert("Please add at least one item to your cart first.");
-        return;
-      }
-
-      const name = document.getElementById("cust-name").value.trim();
-      const email = document.getElementById("cust-email").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-      const city = document.getElementById("cust-city").value.trim();
-      const state = document.getElementById("cust-state").value.trim();
-      const zip = document.getElementById("cust-zip").value.trim();
-      const payment = document.getElementById("payment-method").value;
-
-      if (!name || !email || !address || !city || !state || !zip || !payment) {
-        alert("Please fill out all customer fields and select a payment method.");
-        return;
-      }
-
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const day = String(now.getDate()).padStart(2, "0");
-      const randomDigits = Math.floor(1000 + Math.random() * 9000);
-      currentOrderId = "ORD-" + year + month + day + "-" + randomDigits;
-
-      let summary = "NEW ORDER REQUEST\n";
-      summary += "Order ID: " + currentOrderId + "\n";
-      summary += "====================================\n";
-      summary += "ITEMS ORDERED:\n";
-      
-      let subtotal = 0;
-      cart.forEach(item => {
-        const itemTotal = item.price * item.qty;
-        subtotal += itemTotal;
-        summary += "- " + item.qty + "x " + item.name + " (" + item.desc + ") @ $" + Number(item.price).toFixed(2) + " = $" + itemTotal.toFixed(2) + "\n";
-      });
-
-      const grandTotal = subtotal + FLAT_SHIPPING;
-
-      summary += "------------------------------------\n";
-      summary += "Subtotal: $" + subtotal.toFixed(2) + "\n";
-      summary += "Flat Rate Shipping: $" + FLAT_SHIPPING.toFixed(2) + "\n";
-      summary += "TOTAL DUE: $" + grandTotal.toFixed(2) + "\n";
-      summary += "Payment Method: " + payment + "\n";
-      summary += "====================================\n";
-      summary += "CUSTOMER DETAILS:\n";
-      summary += "Name: " + name + "\n";
-      summary += "Email: " + email + "\n";
-      summary += "Address: " + address + "\n";
-      summary += "City/State/Zip: " + city + ", " + state + " " + zip + "\n";
-
-      document.getElementById("order-text").value = summary;
-      document.getElementById("output-").classList.remove("hidden");
-    }
-
-    function copyText() {
-      const textArea = document.getElementById("order-text");
-      textArea.select();
-      navigator.clipboard.writeText(textArea.value);
-      alert("Order copied to clipboard!");
-    }
-
-    function sendEmail() {
-      const storeEmail = "BasicsAAS@protonmail.com";
-      const customerName = document.getElementById("cust-name").value.trim();
-      const orderBody = document.getElementById("order-text").value;
-
-      const subject = encodeURIComponent("New Order Request - " + customerName);
-      const body = encodeURIComponent(orderBody);
-
-      window.location.href = "mailto:" + storeEmail + "?subject=" + subject + "&body=" + body;
-    }
-  </script>
+`;
+productListEl.appendChild(div);
+});
+});
+function addToCart(productId) {
+const product = products.find(p => p.id === productId);
+if (!product || product.outOfStock) return;
+const existing = cart.find(item => item.id === productId);
+if (existing) {
+existing.qty += 1;
+} else {
+cart.push({ ...product, qty: 1 });
+}
+updateCartUI();
+}
+function changeQty(productId, delta) {
+const item = cart.find(i => i.id === productId);
+if (!item) return;
+item.qty += delta;
+if (item.qty <= 0) {
+removeFromCart(productId);
+} else {
+updateCartUI();
+}
+}
+function removeFromCart(productId) {
+cart = cart.filter(item => item.id !== productId);
+updateCartUI();
+}
+function updateCartUI() {
+const cartItemsEl = document.getElementById("cart-items");
+const subtotalEl = document.getElementById("cart-subtotal");
+const shippingEl = document.getElementById("cart-shipping");
+const totalEl = document.getElementById("cart-total");
+if (cart.length === 0) {
+cartItemsEl.innerHTML = "Your cart is empty.";
+subtotalEl.textContent = "0.00";
+shippingEl.textContent = "0.00";
+totalEl.textContent = "0.00";
+return;
+}
+cartItemsEl.innerHTML = "";
+let subtotal = 0;
+cart.forEach(item => {
+const itemTotal = item.price * item.qty;
+subtotal += itemTotal;
+const div = document.createElement("div");
+div.className = "cart-item";
+div.innerHTML = <div> <strong>${item.name} (${item.desc})</strong><br> <small>$${item.price.toFixed(2)} each = $${itemTotal.toFixed(2)}</small> </div> <div class="qty-controls"> <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button> <span>${item.qty}</span> <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button> <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button> </div>;
+cartItemsEl.appendChild(div);
+});
+const grandTotal = subtotal + FLAT_SHIPPING;
+subtotalEl.textContent = subtotal.toFixed(2);
+shippingEl.textContent = FLAT_SHIPPING.toFixed(2);
+totalEl.textContent = grandTotal.toFixed(2);
+}
+function generateOrder() {
+if (cart.length === 0) {
+alert("Please add at least one item to your cart first.");
+return;
+}
+const name = document.getElementById("cust-name").value.trim();
+const email = document.getElementById("cust-email").value.trim();
+const address = document.getElementById("cust-address").value.trim();
+const city = document.getElementById("cust-city").value.trim();
+const state = document.getElementById("cust-state").value.trim();
+const zip = document.getElementById("cust-zip").value.trim();
+const payment = document.getElementById("payment-method").value;
+if (!name || !email || !address || !city || !state || !zip || !payment) {
+alert("Please fill out all customer fields and select a payment method.");
+return;
+}
+const now = new Date();
+const year = now.getFullYear();
+const month = String(now.getMonth() + 1).padStart(2, "0");
+const day = String(now.getDate()).padStart(2, "0");
+const randomDigits = Math.floor(1000 + Math.random() * 9000);
+currentOrderId = "ORD-" + year + month + day + "-" + randomDigits;
+let summary = "NEW ORDER REQUEST\n";
+summary += "Order ID: " + currentOrderId + "\n";
+summary += "====================================\n";
+summary += "ITEMS ORDERED:\n";
+let subtotal = 0;
+cart.forEach(item => {
+const itemTotal = item.price * item.qty;
+subtotal += itemTotal;
+summary += "- " + item.qty + "x " + item.name + " (" + item.desc + ") @ $" + Number(item.price).toFixed(2) + " = $" + itemTotal.toFixed(2) + "\n";
+});
+const grandTotal = subtotal + FLAT_SHIPPING;
+summary += "------------------------------------\n";
+summary += "Subtotal: $" + subtotal.toFixed(2) + "\n";
+summary += "Flat Rate Shipping: $" + FLAT_SHIPPING.toFixed(2) + "\n";
+summary += "TOTAL DUE: $" + grandTotal.toFixed(2) + "\n";
+summary += "Payment Method: " + payment + "\n";
+summary += "====================================\n";
+summary += "CUSTOMER DETAILS:\n";
+summary += "Name: " + name + "\n";
+summary += "Email: " + email + "\n";
+summary += "Address: " + address + "\n";
+summary += "City/State/Zip: " + city + ", " + state + " " + zip + "\n";
+document.getElementById("order-text").value = summary;
+document.getElementById("output-").classList.remove("hidden");
+}
+function copyText() {
+const textArea = document.getElementById("order-text");
+textArea.select();
+navigator.clipboard.writeText(textArea.value);
+alert("Order copied to clipboard!");
+}
+function sendEmail() {
+const storeEmail = "BasicsAAS@protonmail.com";
+const customerName = document.getElementById("cust-name").value.trim();
+const orderBody = document.getElementById("order-text").value;
+const subject = encodeURIComponent("New Order Request - " + customerName);
+const body = encodeURIComponent(orderBody);
+window.location.href = "mailto:" + storeEmail + "?subject=" + subject + "&body=" + body;
+}
+</script>
 
 
 </body>
