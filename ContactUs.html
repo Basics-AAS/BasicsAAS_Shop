@@ -311,7 +311,7 @@
               Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a> &nbsp;|&nbsp; Admin: <strong>@BasicsAAS</strong>
             </footer>
           -->
-  <script>
+    <script>
     function sendContactEmail(event) {
       event.preventDefault();
 
@@ -321,21 +321,22 @@
       const subject = document.getElementById('subject').value;
       const description = document.getElementById('description').value.trim();
 
-      const emailSubject = `[Basics AAS Contact] ${subject} - ${firstName} ${lastName}`;
-      const emailBody = 
-`Name: ${firstName} ${lastName}
-Email: ${email}
-Subject: ${subject}
+      const toAddress = "BasicsAAS@protonmail.com";
+      const emailSubject = subject;
+      const emailBody = `${description}\n\n---\nFrom: ${firstName} ${lastName}\nReply Email: ${email}`;
 
-Message:
-${description}`;
+      const mailtoLink = `mailto:${toAddress}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
-      const mailtoLink = `mailto:BasicsAAS@https://protonmail.com{encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      
       document.getElementById('statusMessage').style.display = 'block';
-      window.location.href = mailtoLink;
+
+      const tempLink = document.createElement('a');
+      tempLink.href = mailtoLink;
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
     }
   </script>
+
 
 </body>
 </html>
