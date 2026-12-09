@@ -250,6 +250,84 @@
       color: #45BBF6;
       text-decoration: underline;
     }
+
+
+
+
+    
+/* Mobile Phone Compatibility */
+@media (max-width: 768px) {
+  body {
+    margin: 10px auto;
+    padding: 0 12px;
+  }
+
+  /* Make navigation buttons easier to tap with thumbs */
+  .nav-bar {
+    gap: 8px;
+  }
+  .nav-btn {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  /* Prevent iOS Safari from auto-zooming in when tapping form inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Stack side-by-side rows and cards vertically */
+  .form-row,
+  .pillars-container,
+  .highlights-container,
+  .product-item,
+  .cart-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-group,
+  .pillar-box,
+  .highlight-box {
+    min-width: 100%;
+  }
+
+  /* Make action buttons full-width and thumb-friendly */
+  .submit-btn,
+  .storefront-cta-btn,
+  .add-btn,
+  .checkout-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 16px;
+    box-sizing: border-box;
+  }
+
+  /* Prevent wide tables (like COA/Testing or Cart) from breaking the screen width */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Reduce excessive card padding on small screens */
+  .about-card,
+  .contact-card,
+  .navigate-card,
+  .cta-section,
+  .alt-contact-card {
+    padding: 18px 15px;
+  }
+}
+
   </style>
 </head>
 <body>
