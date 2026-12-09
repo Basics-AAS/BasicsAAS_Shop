@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Basics AAS</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      max-width: 900px; 
+      margin: 20px auto; 
+      padding: 0 15px; 
+      line-height: 1.6; 
+      color: #333; 
+      background-color: #000124; 
+    }
+    h1 { color: #8FB2C9; }
+    h2 { margin-top: 0; color: #222; }
+    
+    /* Banner */
+    .banner {
+      width: 100%;
+      max-height: 451px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    /* Navigation Menu */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      background: #45BBF6;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .nav-btn:hover {
+      background: #00129A;
+    }
+    .nav-btn.active {
+      background: #00129A;
+      border: 1px solid #8FB2C9;
+    }
+
+    /* Main Contact Form Card */
+    .contact-card {
+      border: 1px solid #444;
+      padding: 25px;
+      border-radius: 8px;
+      background: #BDBDBD;
+      margin-bottom: 25px;
+    }
+
+    /* Form Layout & Inputs */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 240px;
+      margin-bottom: 15px;
+    }
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #222;
+      font-size: 14px;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #666;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      background-color: #FFFFFF;
+      color: #222;
+      box-sizing: border-box;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #00129A;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      background: #45BBF6;
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #00129A;
+    }
+
+    /* Direct Contact Alternative Card */
+    .alt-contact-card {
+      border: 1px solid #444;
+      padding: 20px 25px;
+      border-radius: 8px;
+      background: #E8E8E8;
+      margin-bottom: 20px;
+    }
+    .alt-contact-card h3 {
+      margin-top: 0;
+      color: #00129A;
+      border-bottom: 2px solid #888;
+      padding-bottom: 8px;
+    }
+    .inline-link {
+      color: #00129A;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .inline-link:hover {
+      color: #000;
+    }
+
+    /* Status Message */
+    .status-msg {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 5px;
+      background: #E8E8E8;
+      border: 1px solid #00129A;
+      color: #222;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Footer Contact Info */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #444;
+      color: #8FB2C9;
+      font-size: 14px;
+    }
+    footer a {
+      color: #8FB2C9;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer a:hover {
+      color: #45BBF6;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="banner.png" alt="Store Banner" class="banner">
+
+  <!-- Navigation Links -->
+  <div class="nav-bar">
+    <a href="index.html" class="nav-btn">Storefront</a>
+    <a href="Testing.html" class="nav-btn">COA/Testing</a>
+    <a href="FAQ.html" class="nav-btn">FAQ</a>
+    <a href="About.html" class="nav-btn">About Us</a>
+    <a href="Contact.html" class="nav-btn active">Contact Us</a>
+  </div>
+  
+  <h1>Contact Us</h1>
+  
+  <!-- Main Contact Form Card -->
+  <div class="contact-card">
+    <h2>Send Us a Message</h2>
+    <p style="margin-top: 0;">
+      Have a question about an order, product testing, or upcoming restocks? Fill out the form below and we will get back to you as soon as possible.
+    </p>
+
+    <form id="contactForm" onsubmit="sendContactEmail(event)">
+      <!-- First & Last Name Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+        </div>
+      </div>
+
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <!-- Subject Dropdown -->
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <select id="subject" name="subject" required>
+          <option value="" disabled selected>-- Select a Topic --</option>
+          <option value="General Question">General Question</option>
+          <option value="Order Question">Order Question</option>
+          <option value="Restock Question">Restock Question</option>
+          <option value="COA / Lab Testing Inquiry">COA / Lab Testing Inquiry</option>
+          <option value="Payment / Crypto Support">Payment / Crypto Support</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" placeholder="Please include any relevant details (such as your Order ID if asking about an existing order)..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+
+      <div id="statusMessage" class="status-msg">
+        Your email client has been opened with your message pre-filled. Please click Send in your email app to complete your inquiry.
+      </div>
+    </form>
+  </div>
+
+  <!-- Direct Support Info Card -->
+  <div class="alt-contact-card">
+    <h3>Direct Support Channels</h3>
+    <p style="margin-bottom: 0;">
+      Prefer to reach out directly? You can email us anytime at <a href="mailto:BasicsAAS@protonmail.com" class="inline-link">BasicsAAS@protonmail.com</a> or message our verified admin at <strong>@BasicsAAS</strong>.
+    </p>
+  </div>
+
+  <footer>
+    Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a> &nbsp;|&nbsp; Admin: <strong>@BasicsAAS</strong>
+  </footer>
+
+  <script>
+    function sendContactEmail(event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const description = document.getElementById('description').value.trim();
+
+      const emailSubject = `[Basics AAS Contact] ${subject} - ${firstName} ${lastName}`;
+      const emailBody = 
+`Name: ${firstName} ${lastName}
+Email: ${email}
+Subject: ${subject}
+
+Message:
+${description}`;
+
+      const mailtoLink = `mailto:BasicsAAS@https://protonmail.com{encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      
+      document.getElementById('statusMessage').style.display = 'block';
+      window.location.href = mailtoLink;
+    }
+  </script>
+
+</body>
+</html>
