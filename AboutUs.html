@@ -1,1 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Basics AAS</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      max-width: 900px; 
+      margin: 20px auto; 
+      padding: 0 15px; 
+      line-height: 1.6; 
+      color: #333; 
+      background-color: #000124; 
+    }
+    h1 { color: #8FB2C9; }
+    h2 { margin-top: 0; color: #222; }
+    
+    /* Banner */
+    .banner {
+      width: 100%;
+      max-height: 451px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: block;
+    }
 
+    /* Navigation Menu */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      background: #45BBF6;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .nav-btn:hover {
+      background: #00129A;
+    }
+    .nav-btn.active {
+      background: #00129A;
+      border: 1px solid #8FB2C9;
+    }
+
+    /* Main Mission Card */
+    .about-card {
+      border: 1px solid #444;
+      padding: 25px;
+      border-radius: 8px;
+      background: #BDBDBD;
+      margin-bottom: 25px;
+    }
+    .tagline {
+      font-size: 15px;
+      font-weight: bold;
+      color: #00129A;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    /* Section Subheading */
+    .section-title {
+      color: #8FB2C9;
+      font-size: 22px;
+      margin: 0 0 15px 0;
+    }
+
+    /* Three-Column Pillars Grid */
+    .pillars-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+    .pillar-box {
+      flex: 1;
+      min-width: 240px;
+      border: 1px solid #444;
+      padding: 20px;
+      border-radius: 8px;
+      background: #E8E8E8;
+    }
+    .pillar-box h3 {
+      margin-top: 0;
+      color: #00129A;
+      border-bottom: 2px solid #888;
+      padding-bottom: 8px;
+      font-size: 17px;
+    }
+
+    /* How to Order & Navigate Card */
+    .navigate-card {
+      border: 1px solid #444;
+      padding: 22px 25px;
+      border-radius: 8px;
+      background: #BDBDBD;
+      margin-bottom: 25px;
+    }
+    .navigate-card h3 {
+      margin-top: 0;
+      color: #222;
+      border-bottom: 2px solid #888;
+      padding-bottom: 8px;
+    }
+    .navigate-list {
+      margin: 12px 0 0 0;
+      padding-left: 20px;
+    }
+    .navigate-list li {
+      margin-bottom: 10px;
+    }
+    .inline-link {
+      color: #00129A;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .inline-link:hover {
+      color: #000;
+    }
+
+    /* Bottom Storefront CTA Box */
+    .cta-section {
+      border: 1px solid #444;
+      padding: 25px;
+      border-radius: 8px;
+      background: #E8E8E8;
+      text-align: center;
+      margin-top: 25px;
+    }
+    .cta-section p {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }
+    .storefront-cta-btn {
+      background: #45BBF6;
+      color: white;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .storefront-cta-btn:hover {
+      background: #00129A;
+    }
+
+    /* Footer Contact Info */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #444;
+      color: #8FB2C9;
+      font-size: 14px;
+    }
+    footer a {
+      color: #8FB2C9;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer a:hover {
+      color: #45BBF6;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="banner.png" alt="Store Banner" class="banner">
+
+  <!-- Navigation Links -->
+  <div class="nav-bar">
+    <a href="index.html" class="nav-btn">Storefront</a>
+    <a href="Testing.html" class="nav-btn">COA/Testing</a>
+    <a href="FAQ.html" class="nav-btn">FAQ</a>
+    <a href="About.html" class="nav-btn active">About Us</a>
+  </div>
+  
+  <h1>About Us</h1>
+  
+  <!-- Main Welcome & Mission Box -->
+  <div class="about-card">
+    <div class="tagline">The TRT Standard</div>
+    <h2>Welcome to Basics AAS</h2>
+    <p>
+      Basics AAS is exclusively dedicated to providing premium-grade, verified testosterone for <strong>Testosterone Replacement Therapy (TRT)</strong> and hormone optimization.
+    </p>
+    <p style="margin-bottom: 0;">
+      <strong>Our mission is simple:</strong> to help you restore your energy, improve your recovery, and regain your vitality with total privacy and absolute transparency.
+    </p>
+  </div>
+
+  <!-- Why Choose Us Section -->
+  <h2 class="section-title">Why Choose Us?</h2>
+  <div class="pillars-container">
+    <div class="pillar-box">
+      <h3>Transparent Testing &amp; Verification</h3>
+      <p style="margin-bottom: 0;">
+        We don't expect you to take our word for it. Every single batch undergoes independent laboratory testing to verify exact dosing, purity, and sterility. All current lab reports are publicly posted on our <a href="Testing.html" class="inline-link">COA/Testing</a> page so you know exactly what you are putting into your body.
+      </p>
+    </div>
+
+    <div class="pillar-box">
+      <h3>Strict, High-Privacy Discretion</h3>
+      <p style="margin-bottom: 0;">
+        Your privacy is non-negotiable. All orders are shipped in secure, completely plain, and unbranded packaging.
+      </p>
+    </div>
+
+    <div class="pillar-box">
+      <h3>Pure TRT Focus</h3>
+      <p style="margin-bottom: 0;">
+        We specialize strictly in high-quality testosterone. No massive underground stacks, no dangerous compounds, and no confusion—just the baseline essentials needed for optimal health and hormone maintenance.
+      </p>
+    </div>
+  </div>
+
+  <!-- How to Order & Navigate -->
+  <div class="navigate-card">
+    <h3>How to Order &amp; Navigate</h3>
+    <ul class="navigate-list">
+      <li>
+        <strong>View the Menu &amp; Labs:</strong> Use the navigation bar at the top of the page to visit our <a href="index.html" class="inline-link">Storefront</a> for current pricing, available esters, and checkout, or view our <a href="Testing.html" class="inline-link">COA/Testing</a> page for our latest independent lab results.
+      </li>
+      <li style="margin-bottom: 0;">
+        <strong>Contact Support:</strong> To ask a technical question or get assistance with an order, message our verified admin directly at <strong>@BasicsAAS</strong> or email <a href="mailto:BasicsAAS@protonmail.com" class="inline-link">BasicsAAS@protonmail.com</a>.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Bottom Navigation Option to Storefront -->
+  <div class="cta-section">
+    <p>Ready to view available esters, current pricing, and place an order?</p>
+    <a href="index.html" class="storefront-cta-btn">Go to Storefront &rarr;</a>
+  </div>
+
+  <footer>
+    Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a> &nbsp;|&nbsp; Admin: <strong>@BasicsAAS</strong>
+  </footer>
+
+</body>
+</html>
