@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- 1. VIEWPORT TAG (Already here in your <head>) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us - Basics AAS</title>
   <style>
@@ -177,6 +178,55 @@
       color: #45BBF6;
       text-decoration: underline;
     }
+
+    /* === 2. MOBILE CSS INSERTED HERE (RIGHT BEFORE </style>) === */
+    @media (max-width: 768px) {
+      body {
+        margin: 10px auto;
+        padding: 0 12px;
+      }
+
+      .nav-bar {
+        gap: 8px;
+      }
+      .nav-btn {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+
+      .form-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-group {
+        min-width: 100%;
+      }
+
+      .submit-btn {
+        width: 100%;
+        text-align: center;
+        padding: 12px 16px;
+        box-sizing: border-box;
+      }
+
+      .contact-card,
+      .alt-contact-card {
+        padding: 18px 15px;
+      }
+    }
+    /* === END OF MOBILE CSS === */
+
   </style>
 </head>
 <body>
@@ -230,7 +280,7 @@
           <option value="Order Question">Order Question</option>
           <option value="Restock Question">Restock Question</option>
           <option value="COA / Lab Testing Inquiry">COA / Lab Testing Inquiry</option>
-          <option value="Payment / Crypto Support">Payment / Crypto Support</option>
+          <option value="Payment / Crypto Support">Payment / Crypto Support</option>y
           <option value="Other">Other</option>
         </select>
       </div>
@@ -249,18 +299,18 @@
     </form>
   </div>
 
-  <!-- Direct Support Info Card -->
-  <div class="alt-contact-card">
-    <h3>Direct Support Channels</h3>
-    <p style="margin-bottom: 0;">
-      Prefer to reach out directly? You can email us anytime at <a href="mailto:BasicsAAS@protonmail.com" class="inline-link">BasicsAAS@protonmail.com</a> or message our verified admin at <strong>@BasicsAAS</strong>.
-    </p>
-  </div>
-
-  <footer>
-    Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a> &nbsp;|&nbsp; Admin: <strong>@BasicsAAS</strong>
-  </footer>
-
+            <!-- Direct Support Info Card 
+            <div class="alt-contact-card">
+              <h3>Direct Support Channels</h3>
+              <p style="margin-bottom: 0;">
+                Prefer to reach out directly? You can email us anytime at <a href="mailto:BasicsAAS@protonmail.com" class="inline-link">BasicsAAS@protonmail.com</a> or message our verified admin at <strong>@BasicsAAS</strong>.
+              </p>
+            </div>
+          
+            <footer>
+              Contact: <a href="mailto:BasicsAAS@protonmail.com">BasicsAAS@protonmail.com</a> &nbsp;|&nbsp; Admin: <strong>@BasicsAAS</strong>
+            </footer>
+          -->
   <script>
     function sendContactEmail(event) {
       event.preventDefault();
