@@ -34,10 +34,11 @@
       display: block;
     }
 
-    /* Navigation Menu */
+        /* Navigation Menu */
     .nav-bar {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 20px;
     }
     .nav-btn {
@@ -49,6 +50,7 @@
       font-size: 14px;
       font-weight: bold;
       display: inline-block;
+      text-align: center;
     }
     .nav-btn:hover {
       background: #00129A;
@@ -57,6 +59,20 @@
       background: #00129A;
       border: 1px solid #8FB2C9;
     }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .nav-bar {
+        gap: 8px;
+      }
+      .nav-btn {
+        flex: 1 1 calc(50% - 8px); /* Makes buttons sit 2 per row */
+        padding: 10px 8px;
+        font-size: 13px;
+        box-sizing: border-box;
+      }
+    }
+
 
     /* Dark Blue Buttons */
     button { background: #3B9FD1; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 14px; }
