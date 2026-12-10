@@ -52,19 +52,94 @@
       border: 1px solid #8FB2C9;
     }
 
-    /* Mobile Adjustments */
-    @media (max-width: 600px) {
-      .nav-bar {
-        gap: 8px;
-      }
-      .nav-btn {
-        flex: 1 1 calc(50% - 8px); /* Makes buttons sit 2 per row */
-        padding: 10px 8px;
-        font-size: 13px;
-        box-sizing: border-box;
-      }
-    }
+    /* Mobile Phone Compatibility */
+@media (max-width: 768px) {
+  body {
+    margin: 10px auto;
+    padding: 0 12px;
+  }
 
+  /* Make navigation buttons easier to tap with thumbs */
+  .nav-bar {
+    gap: 8px;
+  }
+  .nav-btn {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  /* Prevent iOS Safari from auto-zooming in when tapping form inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Reduce outer panel padding so content has more room */
+  .coa-panel {
+    padding: 12px;
+  }
+
+  /* Stack search bar vertically on very narrow screens */
+  .search-box {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .clear-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Convert table into clean, full-width mobile cards */
+  table, thead, tbody, tr, td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  thead {
+    display: none; /* Hide desktop table headers on mobile */
+  }
+
+  tr {
+    border-bottom: 2px solid #bbb;
+    padding: 14px 12px;
+  }
+  tr:last-child {
+    border-bottom: none;
+  }
+
+  td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .col-pic {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* Stack batch info above the View COA button */
+  .details-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .coa-link-btn {
+    width: 100%;
+    text-align: center;
+    padding: 9px 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+}
 
     /* Main Panel */
     .coa-panel {
