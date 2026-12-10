@@ -29,7 +29,7 @@
       max-height: 451px;
       object-fit: cover;
       border-radius: 8px;
-      border: 1px solid #3B9FD1
+      border: 1px solid #3B9FD1;
       margin-bottom: 20px;
       display: block;
     }
@@ -167,6 +167,10 @@
         <span>Subtotal:</span>
         <span>$<span id="cart-subtotal">0.00</span></span>
       </div>
+      <div class="summary-row hidden" id="discount-row" style="color: #1a7f37; font-weight: bold;">
+        <span>Bulk Discount (<span id="discount-label">0%</span>):</span>
+        <span>-$<span id="cart-discount">0.00</span></span>
+      </div>
       <div class="summary-row">
         <span>Flat Rate Shipping:</span>
         <span>$<span id="cart-shipping">0.00</span></span>
@@ -251,175 +255,161 @@
       { id: 29, image: "BasicsIconThumbnail.png", name: "Trenbolone E", price: 45.00, desc: "150mg/ml", outOfStock: false },
       { id: 31, image: "BasicsIconThumbnail.png", name: "Trenbolone A", price: 45.00, desc: "100mg/ml", outOfStock: true },
       { id: 32, image: "BasicsIconThumbnail.png", name: "Blend 1: Tren A/ Test P", price: 38.00, desc: "100mg/ml", outOfStock: false }
-    ];
-
-    const FLAT_SHIPPING = 20.00;
-    let cart = [];
-    let currentOrderId = "";
-
-    function renderProducts() {
+      ];
+      const FLAT_SHIPPING = 20.00;
+      let cart = [];
+      let currentOrderId = "";
+      function renderProducts() {
       const productListEl = document.getElementById("product-list");
       if (!productListEl) return;
       productListEl.innerHTML = "";
-
       products.forEach(function(product) {
-        const div = document.createElement("div");
-        div.className = "product-item";
-
-        const infoDiv = document.createElement("div");
-        infoDiv.className = "product-info";
-
-        const img = document.createElement("img");
-        img.src = product.image;
-        img.alt = product.name;
-        img.className = "product-img";
-
-        const textDiv = document.createElement("div");
-        const titleEl = document.createElement("strong");
-        titleEl.textContent = product.name;
-
-        const priceText = document.createTextNode(" - $" + product.price.toFixed(2));
-
-        const descP = document.createElement("p");
-        descP.className = "product-desc";
-        descP.textContent = product.desc;
-
-        textDiv.appendChild(titleEl);
-        textDiv.appendChild(priceText);
-        textDiv.appendChild(descP);
-
-        infoDiv.appendChild(img);
-        infoDiv.appendChild(textDiv);
-
-        const btn = document.createElement("button");
-        btn.style.flexShrink = "0";
-        btn.disabled = product.outOfStock;
-        btn.textContent = product.outOfStock ? "Out of Stock" : "Add to Cart";
-        btn.onclick = function() {
-          addToCart(product.id);
-        };
-
-        div.appendChild(infoDiv);
-        div.appendChild(btn);
-        productListEl.appendChild(div);
+      const div = document.createElement("div");
+      div.className = "product-item";
+      const infoDiv = document.createElement("div");
+      infoDiv.className = "product-info";
+      const img = document.createElement("img");
+      img.src = product.image;
+      img.alt = product.name;
+      img.className = "product-img";
+      const textDiv = document.createElement("div");
+      const titleEl = document.createElement("strong");
+      titleEl.textContent = product.name;
+      const priceText = document.createTextNode(" - $" + product.price.toFixed(2));
+      const descP = document.createElement("p");
+      descP.className = "product-desc";
+      descP.textContent = product.desc;
+      textDiv.appendChild(titleEl);
+      textDiv.appendChild(priceText);
+      textDiv.appendChild(descP);
+      infoDiv.appendChild(img);
+      infoDiv.appendChild(textDiv);
+      const btn = document.createElement("button");
+      btn.style.flexShrink = "0";
+      btn.disabled = product.outOfStock;
+      btn.textContent = product.outOfStock ? "Out of Stock" : "Add to Cart";
+      btn.onclick = function() {
+      addToCart(product.id);
+      };
+      div.appendChild(infoDiv);
+      div.appendChild(btn);
+      productListEl.appendChild(div);
       });
-    }
-
-    renderProducts();
-
-    function addToCart(productId) {
+      }
+      renderProducts();
+      function addToCart(productId) {
       const product = products.find(function(p) { return p.id === productId; });
       if (!product || product.outOfStock) return;
-
       const existing = cart.find(function(item) { return item.id === productId; });
       if (existing) {
-        existing.qty += 1;
+      existing.qty += 1;
       } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          desc: product.desc,
-          qty: 1
-        });
+      cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      desc: product.desc,
+      qty: 1
+      });
       }
       updateCartUI();
-    }
-
-    function changeQty(productId, delta) {
+      }
+      function changeQty(productId, delta) {
       const item = cart.find(function(i) { return i.id === productId; });
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) {
-        removeFromCart(productId);
+      removeFromCart(productId);
       } else {
-        updateCartUI();
+      updateCartUI();
       }
-    }
-
-    function removeFromCart(productId) {
+      }
+      function removeFromCart(productId) {
       cart = cart.filter(function(item) { return item.id !== productId; });
       updateCartUI();
-    }
-
-    function updateCartUI() {
+      }
+      function calculateDiscount(subtotal) {
+      if (subtotal >= 1000) {
+      return { rate: 0.15, label: "15%", amount: subtotal * 0.15 };
+      } else if (subtotal >= 500) {
+      return { rate: 0.10, label: "10%", amount: subtotal * 0.10 };
+      }
+      return { rate: 0, label: "0%", amount: 0 };
+      }
+      function updateCartUI() {
       const cartItemsEl = document.getElementById("cart-items");
       const subtotalEl = document.getElementById("cart-subtotal");
+      const discountRowEl = document.getElementById("discount-row");
+      const discountLabelEl = document.getElementById("discount-label");
+      const discountEl = document.getElementById("cart-discount");
       const shippingEl = document.getElementById("cart-shipping");
       const totalEl = document.getElementById("cart-total");
-
       if (cart.length === 0) {
-        cartItemsEl.innerHTML = "<p>Your cart is empty.</p>";
-        subtotalEl.textContent = "0.00";
-        shippingEl.textContent = "0.00";
-        totalEl.textContent = "0.00";
-        return;
+      cartItemsEl.innerHTML = "Your cart is empty.";
+      subtotalEl.textContent = "0.00";
+      discountRowEl.classList.add("hidden");
+      shippingEl.textContent = "0.00";
+      totalEl.textContent = "0.00";
+      return;
       }
-
       cartItemsEl.innerHTML = "";
       let subtotal = 0;
-
       cart.forEach(function(item) {
-        const itemTotal = item.price * item.qty;
-        subtotal += itemTotal;
-
-        const div = document.createElement("div");
-        div.className = "cart-item";
-
-        const detailsDiv = document.createElement("div");
-        const nameStrong = document.createElement("strong");
-        nameStrong.textContent = item.name + " (" + item.desc + ")";
-        const br = document.createElement("br");
-        const priceSmall = document.createElement("small");
-        priceSmall.textContent = "$" + item.price.toFixed(2) + " each = $" + itemTotal.toFixed(2);
-
-        detailsDiv.appendChild(nameStrong);
-        detailsDiv.appendChild(br);
-        detailsDiv.appendChild(priceSmall);
-
-        const controlsDiv = document.createElement("div");
-        controlsDiv.className = "qty-controls";
-
-        const minusBtn = document.createElement("button");
-        minusBtn.className = "qty-btn";
-        minusBtn.textContent = "-";
-        minusBtn.onclick = function() { changeQty(item.id, -1); };
-
-        const qtySpan = document.createElement("span");
-        qtySpan.textContent = item.qty;
-
-        const plusBtn = document.createElement("button");
-        plusBtn.className = "qty-btn";
-        plusBtn.textContent = "+";
-        plusBtn.onclick = function() { changeQty(item.id, 1); };
-
-        const removeBtn = document.createElement("button");
-        removeBtn.className = "remove-btn";
-        removeBtn.textContent = "Remove";
-        removeBtn.onclick = function() { removeFromCart(item.id); };
-
-        controlsDiv.appendChild(minusBtn);
-        controlsDiv.appendChild(qtySpan);
-        controlsDiv.appendChild(plusBtn);
-        controlsDiv.appendChild(removeBtn);
-
-        div.appendChild(detailsDiv);
-        div.appendChild(controlsDiv);
-        cartItemsEl.appendChild(div);
+      const itemTotal = item.price * item.qty;
+      subtotal += itemTotal;
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      const detailsDiv = document.createElement("div");
+      const nameStrong = document.createElement("strong");
+      nameStrong.textContent = item.name + " (" + item.desc + ")";
+      const br = document.createElement("br");
+      const priceSmall = document.createElement("small");
+      priceSmall.textContent = "$" + item.price.toFixed(2) + " each = $" + itemTotal.toFixed(2);
+      detailsDiv.appendChild(nameStrong);
+      detailsDiv.appendChild(br);
+      detailsDiv.appendChild(priceSmall);
+      const controlsDiv = document.createElement("div");
+      controlsDiv.className = "qty-controls";
+      const minusBtn = document.createElement("button");
+      minusBtn.className = "qty-btn";
+      minusBtn.textContent = "-";
+      minusBtn.onclick = function() { changeQty(item.id, -1); };
+      const qtySpan = document.createElement("span");
+      qtySpan.textContent = item.qty;
+      const plusBtn = document.createElement("button");
+      plusBtn.className = "qty-btn";
+      plusBtn.textContent = "+";
+      plusBtn.onclick = function() { changeQty(item.id, 1); };
+      const removeBtn = document.createElement("button");
+      removeBtn.className = "remove-btn";
+      removeBtn.textContent = "Remove";
+      removeBtn.onclick = function() { removeFromCart(item.id); };
+      controlsDiv.appendChild(minusBtn);
+      controlsDiv.appendChild(qtySpan);
+      controlsDiv.appendChild(plusBtn);
+      controlsDiv.appendChild(removeBtn);
+      div.appendChild(detailsDiv);
+      div.appendChild(controlsDiv);
+      cartItemsEl.appendChild(div);
       });
-
-      const grandTotal = subtotal + FLAT_SHIPPING;
+      const discount = calculateDiscount(subtotal);
+      if (discount.amount > 0) {
+      discountRowEl.classList.remove("hidden");
+      discountLabelEl.textContent = discount.label;
+      discountEl.textContent = discount.amount.toFixed(2);
+      } else {
+      discountRowEl.classList.add("hidden");
+      }
+      const grandTotal = subtotal - discount.amount + FLAT_SHIPPING;
       subtotalEl.textContent = subtotal.toFixed(2);
       shippingEl.textContent = FLAT_SHIPPING.toFixed(2);
       totalEl.textContent = grandTotal.toFixed(2);
-    }
-
-    function generateOrder() {
-      if (cart.length === 0) {
-        alert("Please add at least one item to your cart first.");
-        return;
       }
-
+      function generateOrder() {
+      if (cart.length === 0) {
+      alert("Please add at least one item to your cart first.");
+      return;
+      }
       const name = document.getElementById("cust-name").value.trim();
       const email = document.getElementById("cust-email").value.trim();
       const address = document.getElementById("cust-address").value.trim();
@@ -427,38 +417,36 @@
       const state = document.getElementById("cust-state").value.trim();
       const zip = document.getElementById("cust-zip").value.trim();
       const payment = document.getElementById("payment-method").value;
-
       if (!name || !email || !address || !city || !state || !zip || !payment) {
-        alert("Please fill out all customer fields and select a payment method.");
-        return;
+      alert("Please fill out all customer fields and select a payment method.");
+      return;
       }
-
       const now = new Date();
       const year = now.getFullYear();
       const month = String(now.getMonth() + 1).padStart(2, "0");
       const day = String(now.getDate()).padStart(2, "0");
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       currentOrderId = "ORD-" + year + month + day + "-" + randomDigits;
-
       const NL = String.fromCharCode(10);
       const lines = [
-        "NEW ORDER REQUEST",
-        "Order ID: " + currentOrderId,
-        "====================================",
-        "ITEMS ORDERED:"
+      "NEW ORDER REQUEST",
+      "Order ID: " + currentOrderId,
+      "====================================",
+      "ITEMS ORDERED:"
       ];
-
       let subtotal = 0;
       cart.forEach(function(item) {
-        const itemTotal = item.price * item.qty;
-        subtotal += itemTotal;
-        lines.push("- " + item.qty + "x " + item.name + " (" + item.desc + ") @ $" + Number(item.price).toFixed(2) + " = $" + itemTotal.toFixed(2));
+      const itemTotal = item.price * item.qty;
+      subtotal += itemTotal;
+      lines.push("- " + item.qty + "x " + item.name + " (" + item.desc + ") @ $" + Number(item.price).toFixed(2) + " = $" + itemTotal.toFixed(2));
       });
-
-      const grandTotal = subtotal + FLAT_SHIPPING;
-
+      const discount = calculateDiscount(subtotal);
+      const grandTotal = subtotal - discount.amount + FLAT_SHIPPING;
       lines.push("------------------------------------");
       lines.push("Subtotal: $" + subtotal.toFixed(2));
+      if (discount.amount > 0) {
+      lines.push("Bulk Discount (" + discount.label + "): -$" + discount.amount.toFixed(2));
+      }
       lines.push("Flat Rate Shipping: $" + FLAT_SHIPPING.toFixed(2));
       lines.push("TOTAL DUE: $" + grandTotal.toFixed(2));
       lines.push("Payment Method: " + payment);
@@ -468,19 +456,16 @@
       lines.push("Email: " + email);
       lines.push("Address: " + address);
       lines.push("City/State/Zip: " + city + ", " + state + " " + zip);
-
       document.getElementById("order-text").value = lines.join(NL);
       document.getElementById("output-").classList.remove("hidden");
-    }
-
-    function copyText() {
+      }
+      function copyText() {
       const textArea = document.getElementById("order-text");
       textArea.select();
       navigator.clipboard.writeText(textArea.value);
       alert("Order copied to clipboard!");
-    }
-
-    function sendEmail() {
+      }
+      function sendEmail() {
       const storeEmail = "BasicsAAS@protonmail.com";
       const customerName = document.getElementById("cust-name").value.trim();
       const orderBody = document.getElementById("order-text").value;
@@ -488,6 +473,6 @@
       const body = encodeURIComponent(orderBody);
       window.location.href = "mailto:" + storeEmail + "?subject=" + subject + "&body=" + body;
       }
-</script>
+    </script>
 </body>
 </html>
