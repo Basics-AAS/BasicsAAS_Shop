@@ -204,7 +204,35 @@
     .clear-btn:hover {
       background: #57606a;
     }
+    /* Rejected batch styling */
+    .details-row.is-rejected .product-title,
+    .details-row.is-rejected .batch-text {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
 
+    .rejected-badge {
+      display: inline-block;
+      background-color: #b91c1c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;.coa-link-btn.is-rejected-btn {
+      background: #b91c1c;
+    }
+    .coa-link-btn.is-rejected-btn:hover {
+      background: #991b1b;
+    }
+      border: 1px solid #fca5a5;
+      border-radius: 4px;
+      text-decoration: none !important;
+      opacity: 1 !important;
+      vertical-align: middle;
+    }
+
+    
     /* Two-Column Table */
     table {
       width: 100%;
@@ -472,40 +500,40 @@
         image: "BasicsIconThumbnail.png",
         alt: "Testosterone E",
         batches: [
-          { name: "Testosterone E (250mg/ml)", batch: "Batch #2026E001", url: "https://verify.janoshik.com/tests/228755-Sample_2_Test_E_250_N4L4CSWNB64Y" },
-          { name: "Testosterone E (275mg/ml)", batch: "Batch #26TE001", url: "https://verify.janoshik.com/tests/253559-Sample_1_67UJJFEPIAXW" }
+          { name: "Testosterone E (250mg/ml)", batch: "Batch #2026E001", url: "https://verify.janoshik.com/tests/228755-Sample_2_Test_E_250_N4L4CSWNB64Y", rejected: true },
+          { name: "Testosterone E (275mg/ml)", batch: "Batch #26TE001", url: "https://verify.janoshik.com/tests/253559-Sample_1_67UJJFEPIAXW", rejected: false }
         ]
       },
       {
         image: "BasicsIconThumbnail.png",
         alt: "Testosterone C",
         batches: [
-          { name: "Testosterone C RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/215621-Sample_1_FGT62ZTJXZUW" },
-          { name: "Testosterone C RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/252169-sample_3_7Z2ZQGCPFYS8" },
-          { name: "Testosterone C (250mg/ml)", batch: "Batch #2026C001", url: "https://verify.janoshik.com/tests/256093-Sample_2_TC250_DQ7DWCZ1KRJW" }
+          { name: "Testosterone C RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/215621-Sample_1_FGT62ZTJXZUW", rejected: false },
+          { name: "Testosterone C RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/252169-sample_3_7Z2ZQGCPFYS8", rejected: false },
+          { name: "Testosterone C (250mg/ml)", batch: "Batch #2026C001", url: "https://verify.janoshik.com/tests/256093-Sample_2_TC250_DQ7DWCZ1KRJW", rejected: false }
         ]
       },
       {
         image: "BasicsIconThumbnail.png",
         alt: "Sustanon 250",
         batches: [
-          { name: "Sustanon 250 RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/205168-Sample_1_YBTN299AFTEG" },
-          { name: "Sustanon 250 (300mg/ml)", batch: "Batch #2026001", url: "https://verify.janoshik.com/tests/210024-Sample_1_9BPTE7EZ18VP" },
-          { name: "Sustanon 250 (250mg/ml)", batch: "Batch #2026002", url: "https://verify.janoshik.com/tests/210025-Sample_2_DH5M3VRM5D5C" }
+          { name: "Sustanon 250 RAW", batch: "Batch #RAW", url: "https://verify.janoshik.com/tests/205168-Sample_1_YBTN299AFTEG", rejected: false },
+          { name: "Sustanon 250 (300mg/ml)", batch: "Batch #2026001", url: "https://verify.janoshik.com/tests/210024-Sample_1_9BPTE7EZ18VP", rejected: false },
+          { name: "Sustanon 250 (250mg/ml)", batch: "Batch #2026002", url: "https://verify.janoshik.com/tests/210025-Sample_2_DH5M3VRM5D5C", rejected: false }
         ]
       },
       {
         image: "BasicsIconThumbnail.png",
         alt: "Nandrolone Decanoate",
         batches: [
-         { name: "Nandrolone Decanoate (200mg/ml)", batch: "Batch #2026001", url: "https://verify.janoshik.com/tests/211326_HK4WWN1N2PXB" }
+         { name: "Nandrolone Decanoate (200mg/ml)", batch: "Batch #2026001", url: "https://verify.janoshik.com/tests/211326_HK4WWN1N2PXB", rejected: false }
         ]
       },
       {
         image: "BasicsIconThumbnail.png",
         alt: "Trenbolone A",
         batches: [
-          { name: "Trenbolone A (100mg/ml)", batch: "Batch #26TA100", url: "https://verify.janoshik.com/tests/256092-Sample_1_TA100_U4PQG8HFKHFG" }
+          { name: "Trenbolone A (100mg/ml)", batch: "Batch #26TA100", url: "https://verify.janoshik.com/tests/256092-Sample_1_TA100_U4PQG8HFKHFG", rejected: false }
         ]
       }
     ];
@@ -550,34 +578,48 @@
         const listDiv = document.createElement("div");
         listDiv.className = "batch-list";
 
-        group.batches.forEach(function(item) {
+               group.batches.forEach(function(item) {
           const rowDiv = document.createElement("div");
-          rowDiv.className = "details-row";
+          rowDiv.className = "details-row" + (item.rejected ? " is-rejected" : "");
 
           const infoDiv = document.createElement("div");
           infoDiv.className = "batch-info";
+
           const titleSpan = document.createElement("span");
           titleSpan.className = "product-title";
           titleSpan.textContent = item.name;
+
           const sepSpan = document.createElement("span");
           sepSpan.className = "batch-text";
           sepSpan.textContent = "-";
+
           const batchSpan = document.createElement("span");
           batchSpan.className = "batch-text";
           batchSpan.textContent = item.batch;
+
           infoDiv.appendChild(titleSpan);
           infoDiv.appendChild(sepSpan);
           infoDiv.appendChild(batchSpan);
+
+          if (item.rejected) {
+            const badge = document.createElement("span");
+            badge.className = "rejected-badge";
+            badge.textContent = "Rejected";
+            infoDiv.appendChild(badge);
+          }
+
           const linkBtn = document.createElement("a");
           linkBtn.href = item.url;
           linkBtn.target = "_blank";
           linkBtn.rel = "noopener noreferrer";
-          linkBtn.className = "coa-link-btn";
-          linkBtn.textContent = "View COA";
+          linkBtn.className = "coa-link-btn" + (item.rejected ? " is-rejected-btn" : "");
+          linkBtn.textContent = item.rejected ? "Rejected (View COA)" : "View COA";
+
           rowDiv.appendChild(infoDiv);
           rowDiv.appendChild(linkBtn);
           listDiv.appendChild(rowDiv);
-          });
+        });
+
           detailsTd.appendChild(listDiv);
           tr.appendChild(picTd);
           tr.appendChild(detailsTd);
