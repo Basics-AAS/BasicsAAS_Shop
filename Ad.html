@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulsing Banner Template</title>
+<style>
+  /* Banner Container */
+  .promo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #0a1128 0%, #001f54 100%);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 20px 30px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+
+  /* Left Text Section */
+  .banner-content {
+    flex: 1;
+    padding-right: 20px;
+  }
+
+  .banner-url {
+    font-size: 24px;
+    font-weight: 800;
+    color: #38bdf8;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+  }
+
+  /* Rotating/Fading Text Box */
+  .product-ticker {
+    font-size: 16px;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 15px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 4px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Right Image Section with Pulse */
+  .banner-image-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pulsing-graphic {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    /* Animation name, duration, timing, infinite loop */
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+
+  /* Keyframes for the Pulsing & Flashing Glow Effect */
+  @keyframes pulseGlow {
+    0% {
+      transform: scale(1);
+      filter: brightness(100%) drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+    }
+    50% {
+      transform: scale(1.06);
+      filter: brightness(135%) drop-shadow(0 0 20px rgba(56, 189, 248, 0.9));
+    }
+    100% {
+      transform: scale(1);
+      filter: brightness(100%) drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+    }
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 600px) {
+    .promo-banner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .banner-content {
+      padding-right: 0;
+      margin-bottom: 20px;
+    }
+    .product-ticker {
+      border-left: none;
+      border-top: 3px solid #38bdf8;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="promo-banner">
+    <div class="banner-content">
+      <div class="banner-url">https://yourwebsiteurl.com</div>
+      <div class="product-ticker" id="ticker-text">
+        Item Name 1 — Variant / Size — $00.00
+      </div>
+    </div>
+
+    <div class="banner-image-wrapper">
+      <!-- Replace 'your-image.png' with your actual image file -->
+      <img src="your-image.png" alt="Featured Graphic" class="pulsing-graphic">
+    </div>
+  </div>
+
+  <!-- Optional JavaScript to cycle through multiple placeholder items -->
+  <script>
+    const items = [
+      "Testosterone E — 250mg/ml — $30.00",
+      "Testosterone E — 275mg/ml — $33.00",
+      "Testosterone C — 200mg/ml — $30.00",
+      "Testosterone C — 250mg/ml — $35.00",
+      "Testosterone P — 100mg/ml — $25.00",
+      "Sustanon 250 — 250mg/ml — $40.00",
+      "Sustanon 250 — 30mg/ml — $45.00",
+      "Nandrolone Decanoate (DECA) — 200mg/ml — $35.00",
+      "Trenbolone E — 150mg/ml — $45.00",
+      "Trenbolone A — 100mg/ml — $45.00",
+    
+    ];
+
+    let currentIndex = 0;
+    const tickerElement = document.getElementById("ticker-text");
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % items.length;
+      tickerElement.textContent = items[currentIndex];
+    }, 2500); // Changes text every 2.5 seconds
+  </script>
+
+</body>
+</html>
 
