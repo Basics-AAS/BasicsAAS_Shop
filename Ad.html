@@ -3,143 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pulsing Banner Template</title>
+<title>Pulsing Background Banner Template</title>
 <style>
-  /* Banner Container */
-  .promo-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #0a1128 0%, #001f54 100%);
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    padding: 20px 30px;
-    border-radius: 8px;
+  .banner-wrapper {
+    position: relative;
     max-width: 900px;
     margin: 20px auto;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
     overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    background-color: #050f23; /* Fallback dark background */
   }
 
-  /* Left Text Section */
-  .banner-content {
-    flex: 1;
-    padding-right: 20px;
+  /* Dedicated Background Layer that Pulses Independently */
+  .pulsing-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Replace 'background.png' with your actual image filename */
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    animation: bgPulse 2.5s infinite ease-in-out;
   }
 
-  .banner-url {
-    font-size: 24px;
-    font-weight: 800;
-    color: #38bdf8;
-    margin: 0 0 10px 0;
-    letter-spacing: 1px;
-  }
-
-  /* Rotating/Fading Text Box */
-  .product-ticker {
-    font-size: 16px;
-    line-height: 1.5;
-    background: rgba(255, 255, 255, 0.08);
-    padding: 12px 15px;
-    border-left: 4px solid #38bdf8;
-    border-radius: 4px;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-  }
-
-  /* Right Image Section with Pulse */
-  .banner-image-wrapper {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .pulsing-graphic {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
-    /* Animation name, duration, timing, infinite loop */
-    animation: pulseGlow 2s infinite ease-in-out;
-  }
-
-  /* Keyframes for the Pulsing & Flashing Glow Effect */
-  @keyframes pulseGlow {
-    0% {
+  /* Keyframes for Background Brightness & Subtle Zoom Pulse */
+  @keyframes bgPulse {
+    0%, 100% {
       transform: scale(1);
-      filter: brightness(100%) drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+      filter: brightness(85%);
     }
     50% {
-      transform: scale(1.06);
-      filter: brightness(135%) drop-shadow(0 0 20px rgba(56, 189, 248, 0.9));
-    }
-    100% {
-      transform: scale(1);
-      filter: brightness(100%) drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+      transform: scale(1.04);
+      filter: brightness(130%);
     }
   }
 
-  /* Mobile Responsiveness */
-  @media (max-width: 600px) {
-    .promo-banner {
-      flex-direction: column;
-      text-align: center;
-    }
-    .banner-content {
-      padding-right: 0;
-      margin-bottom: 20px;
-    }
-    .product-ticker {
-      border-left: none;
-      border-top: 3px solid #38bdf8;
-      justify-content: center;
+  /* Foreground Overlay & Content (Stays Steady Above the Background) */
+  .banner-overlay {
+    position: relative;
+    z-index: 2;
+    background: rgba(5, 15, 35, 0.68);
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .banner-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .banner-header h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #38bdf8;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Two-Column Static Product List */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 30px;
+    background: rgba(5, 15, 35, 0.55);
+    padding: 18px 22px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .product-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 5px;
+    font-size: 14px;
+  }
+
+  .product-name {
+    font-weight: 600;
+  }
+
+  .product-price {
+    color: #38bdf8;
+    font-weight: bold;
+  }
+
+  .banner-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Stack into 1 column on narrow mobile screens */
+  @media (max-width: 650px) {
+    .product-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
 </head>
 <body>
 
-  <div class="promo-banner">
-    <div class="banner-content">
-      <div class="banner-url">https://yourwebsiteurl.com</div>
-      <div class="product-ticker" id="ticker-text">
-        Item Name 1 — Variant / Size — $00.00
-      </div>
-    </div>
+  <div class="banner-wrapper">
+    <!-- Pulsing Background Image Layer -->
+    <div class="pulsing-bg-layer"></div>
 
-    <div class="banner-image-wrapper">
-      <!-- Replace 'your-image.png' with your actual image file -->
-      <img src="your-image.png" alt="Featured Graphic" class="pulsing-graphic">
+    <!-- Steady Foreground Content -->
+    <div class="banner-overlay">
+      
+      <div class="banner-header">
+        <h2>AVAILABLE CATALOG</h2>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-row"><span class="product-name">Item Name 1 (Variant)</span><span class="product-price">$00.00</span></div>
+        <div class="product-row"><span class="product-name">Item Name 2 (Variant)</span><span class="product-price">$00.00</span></div>
+        <div class="product-row"><span class="product-name">Item Name 3 (Variant)</span><span class="product-price">$00.00</span></div>
+        <div class="product-row"><span class="product-name">Item Name 4 (Variant)</span><span class="product-price">$00.00</span></div>
+        <div class="product-row"><span class="product-name">Item Name 5 (Variant)</span><span class="product-price">$00.00</span></div>
+        <div class="product-row"><span class="product-name">Item Name 6 (Variant)</span><span class="product-price">$00.00</span></div>
+      </div>
+
+      <div class="banner-footer">
+        https://yourwebsiteurl.com
+      </div>
+
     </div>
   </div>
 
-  <!-- Optional JavaScript to cycle through multiple placeholder items -->
-  <script>
-    const items = [
-      "Testosterone E — 250mg/ml — $30.00",
-      "Testosterone E — 275mg/ml — $33.00",
-      "Testosterone C — 200mg/ml — $30.00",
-      "Testosterone C — 250mg/ml — $35.00",
-      "Testosterone P — 100mg/ml — $25.00",
-      "Sustanon 250 — 250mg/ml — $40.00",
-      "Sustanon 250 — 30mg/ml — $45.00",
-      "Nandrolone Decanoate (DECA) — 200mg/ml — $35.00",
-      "Trenbolone E — 150mg/ml — $45.00",
-      "Trenbolone A — 100mg/ml — $45.00",
-    
-    ];
-
-    let currentIndex = 0;
-    const tickerElement = document.getElementById("ticker-text");
-
-    setInterval(() => {
-      currentIndex = (currentIndex + 1) % items.length;
-      tickerElement.textContent = items[currentIndex];
-    }, 2500); // Changes text every 2.5 seconds
-  </script>
-
 </body>
 </html>
-
