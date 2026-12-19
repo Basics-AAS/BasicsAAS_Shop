@@ -54,19 +54,19 @@
     justify-content: space-between;
   }
 
+  /* Left-Justified Large Logo Header */
   .banner-header {
-    text-align: center;
-    margin-bottom: 18px;
+    text-align: left;
+    margin-bottom: 20px;
   }
 
-  /* Header Logo / Banner Image Styling */
   .banner-header-img {
     max-width: 100%;
-    max-height: 120px; /* Adjust height as needed */
+    max-height: 360px; /* 3x the previous 120px height */
     height: auto;
-    display: inline-block;
+    display: block;
     border-radius: 6px;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
   }
 
   /* Two-Column Static Product List */
@@ -97,19 +97,78 @@
     font-weight: bold;
   }
 
+  /* Bottom Section: QR Code, URL, and Corner Promo Callouts */
+  .banner-bottom {
+    position: relative;
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* QR Code Image Styling */
+  .qr-code-container {
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .qr-code-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  }
+
   .banner-footer {
     text-align: center;
-    margin-top: 18px;
     font-size: 20px;
     font-weight: bold;
     letter-spacing: 0.5px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   }
 
-  /* Stack into 1 column on narrow mobile screens */
-  @media (max-width: 650px) {
+  /* Lower-Right Callout Box for COA & Bulk Discounts */
+  .promo-callout {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 15, 35, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .coa-badge {
+    color: #4ade80;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .discount-text {
+    color: #facc15;
+    font-weight: bold;
+    display: block;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 720px) {
     .product-grid {
       grid-template-columns: 1fr;
+    }
+    .promo-callout {
+      position: static;
+      margin-top: 14px;
+      text-align: center;
     }
   }
 </style>
@@ -123,11 +182,12 @@
     <!-- Steady Foreground Content -->
     <div class="banner-overlay">
       
+      <!-- Left-Aligned Large Logo -->
       <div class="banner-header">
-        <!-- Replace 'header-logo.png' with your actual header/logo image filename -->
-        <img src="LargeLogo.png" alt="Header Logo" class="banner-header-img">
+        <img src="LargeLogo.png" alt="Logo" class="banner-header-img">
       </div>
 
+      <!-- Static Two-Column Product List -->
       <div class="product-grid">
         <div class="product-row"><span class="product-name">Item Name 1 (Variant)</span><span class="product-price">$00.00</span></div>
         <div class="product-row"><span class="product-name">Item Name 2 (Variant)</span><span class="product-price">$00.00</span></div>
@@ -137,8 +197,21 @@
         <div class="product-row"><span class="product-name">Item Name 6 (Variant)</span><span class="product-price">$00.00</span></div>
       </div>
 
-      <div class="banner-footer">
-        https://www.BasicsAAS.net
+      <!-- Bottom Section: QR Code + URL + Lower-Right Callouts -->
+      <div class="banner-bottom">
+        <div class="qr-code-container">
+          <!-- Replace 'qrcode.png' with your actual QR code image filename -->
+          <img src="qrcode.png" alt="QR Code" class="qr-code-img">
+        </div>
+
+        <div class="banner-footer">
+          https://www.BasicsAAS.net
+        </div>
+
+        <div class="promo-callout">
+          <span class="coa-badge">&#10003; COA Available</span>
+          <span class="discount-text">5% off $500+ &bull; 10% off $1000+</span>
+        </div>
       </div>
 
     </div>
